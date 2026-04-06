@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社長AI - 経営者の想いを、次の世代へ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --brown-900: #2C2418;
+  --brown-800: #4A3C2A;
+  --brown-700: #6B5B3E;
+  --brown-600: #8B7355;
+  --brown-500: #A89070;
+  --brown-400: #C4AD8F;
+  --brown-300: #D9C9AD;
+  --brown-200: #EDE3D3;
+  --brown-100: #F5F0E8;
+  --brown-50: #FAF8F4;
+  --accent: #B8860B;
+  --accent-light: #D4A843;
+  --text-primary: #2C2418;
+  --text-secondary: #6B5B3E;
+  --text-muted: #A89070;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text-primary);
+  background: var(--brown-50);
+  line-height: 1.8;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+.serif { font-family: 'Noto Serif JP', serif; }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(184, 134, 11, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(139, 115, 85, 0.08) 0%, transparent 60%),
+    var(--brown-50);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brown-300), transparent);
+}
+
+.hero-inner { max-width: 700px; }
+
+.hero-label {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--brown-600);
+  margin-bottom: 2.5rem;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  color: var(--brown-900);
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 2;
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+.hero-scroll {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--brown-500);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.hero-scroll:hover { color: var(--brown-700); }
+.hero-scroll svg {
+  animation: float 2s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* Sections */
+section { padding: 6rem 2rem; }
+
+.section-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--brown-500);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(22px, 3.5vw, 32px);
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: var(--brown-900);
+}
+
+.section-body {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 2.2;
+  font-weight: 300;
+}
+
+.section-body + .section-body { margin-top: 1.5rem; }
+
+.divider {
+  width: 40px;
+  height: 1px;
+  background: var(--brown-300);
+  margin: 0 auto;
+}
+
+/* Problem */
+.problem { background: var(--brown-100); }
+
+.problem-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.problem-card {
+  background: var(--brown-50);
+  border: 1px solid var(--brown-200);
+  border-radius: 12px;
+  padding: 1.75rem 1.5rem;
+}
+
+.problem-card .num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 28px;
+  color: var(--brown-300);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.problem-card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.9;
+}
+
+/* Demo */
+.demo { background: var(--brown-50); }
+
+.demo-window {
+  background: white;
+  border: 1px solid var(--brown-200);
+  border-radius: 16px;
+  margin-top: 2.5rem;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(44, 36, 24, 0.06);
+}
+
+.demo-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--brown-200);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.demo-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--brown-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.demo-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.demo-role {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.demo-chat { padding: 2rem 1.5rem; }
+
+.demo-bubble {
+  max-width: 88%;
+  padding: 1rem 1.25rem;
+  border-radius: 2px 14px 14px 14px;
+  background: var(--brown-100);
+  border: 1px solid var(--brown-200);
+  margin-bottom: 1.5rem;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--text-primary);
+}
+
+.demo-bubble.user {
+  margin-left: auto;
+  border-radius: 14px 2px 14px 14px;
+  background: var(--brown-50);
+  border-color: var(--brown-200);
+}
+
+.demo-bubble .question {
+  color: var(--accent);
+  margin-top: 0.75rem;
+}
+
+.demo-input {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--brown-200);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.demo-input-field {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid var(--brown-200);
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--brown-50);
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+.demo-send {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--brown-600);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Flow */
+.flow { background: var(--brown-100); }
+
+.flow-steps {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.flow-step {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+}
+
+.flow-step + .flow-step {
+  border-top: 1px solid var(--brown-200);
+}
+
+.flow-num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 32px;
+  color: var(--brown-300);
+  font-weight: 600;
+  flex-shrink: 0;
+  width: 50px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.flow-content h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--brown-800);
+}
+
+.flow-content p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+/* Deliverables */
+.deliverables { background: var(--brown-50); }
+
+.deliverable-list {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.deliverable-item {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid var(--brown-200);
+  border-radius: 12px;
+}
+
+.deliverable-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: var(--brown-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.deliverable-item h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--brown-800);
+}
+
+.deliverable-item p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+/* Price */
+.price { background: var(--brown-100); }
+
+.price-box {
+  margin-top: 2.5rem;
+  background: white;
+  border: 1px solid var(--brown-200);
+  border-radius: 16px;
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.price-amount {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 700;
+  color: var(--brown-900);
+  margin-bottom: 0.5rem;
+}
+
+.price-amount span {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.price-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.price-includes {
+  text-align: left;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.price-includes li {
+  list-style: none;
+  font-size: 14px;
+  color: var(--text-secondary);
+  padding: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  line-height: 1.7;
+}
+
+.price-includes li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brown-400);
+}
+
+/* CTA */
+.cta {
+  background: var(--brown-900);
+  color: white;
+  text-align: center;
+  padding: 5rem 2rem;
+}
+
+.cta .section-title {
+  color: var(--brown-200);
+}
+
+.cta-sub {
+  font-size: 15px;
+  color: var(--brown-400);
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  line-height: 2;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 14px 40px;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition: background 0.3s;
+}
+
+.cta-button:hover { background: var(--accent-light); }
+
+/* Footer */
+footer {
+  padding: 2.5rem 2rem;
+  text-align: center;
+  background: var(--brown-900);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+footer p {
+  font-size: 12px;
+  color: var(--brown-500);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  section { padding: 4rem 1.5rem; }
+  .flow-step { flex-direction: column; gap: 0.5rem; }
+  .flow-num { width: auto; text-align: left; }
+  .deliverable-item { flex-direction: column; gap: 0.75rem; }
+  .price-box { padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-label">SHACHO AI</p>
+    <h1 class="serif">
+      経営者の想いを、<br>
+      <em>次の世代</em>へ届ける
+    </h1>
+    <p class="hero-sub">
+      30年かけて培った経営哲学、判断の軸、創業の原点。<br>
+      言葉にしきれなかった「社長の頭の中」を、<br>
+      AIとの対話で可視化し、後継者に届けます。
+    </p>
+    <a href="#problem" class="hero-scroll">
+      SCROLL
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- Problem -->
+<section class="problem" id="problem">
+  <div class="section-inner">
+    <p class="section-label">ISSUE</p>
+    <h2 class="section-title serif">
+      事業承継で、<br>一番伝わらないもの
+    </h2>
+    <p class="section-body">
+      株式、資産、取引先、業務マニュアル。目に見えるものは引き継げます。<br>
+      しかし、社長が何十年もかけて磨いてきた「判断の軸」は、どうでしょうか。
+    </p>
+    <div class="problem-cards">
+      <div class="problem-card">
+        <div class="num serif">01</div>
+        <p>なぜあの局面で撤退を選んだのか。その判断の背景を、後継者は知らない。</p>
+      </div>
+      <div class="problem-card">
+        <div class="num serif">02</div>
+        <p>「うちはこれだけはやらない」という不文律。明文化されないまま、消えていく。</p>
+      </div>
+      <div class="problem-card">
+        <div class="num serif">03</div>
+        <p>社長がいなくなった後、社員は誰に「会社の根っこ」を聞けばいいのか。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Solution -->
+<section class="demo" id="solution">
+  <div class="section-inner">
+    <p class="section-label">SOLUTION</p>
+    <h2 class="section-title serif">
+      社長と対話できるAIを、<br>御社専用に構築します
+    </h2>
+    <p class="section-body">
+      社長への徹底的なヒアリングをもとに、経営哲学・判断基準・口調までを再現したAIを構築。後継者や社員が、いつでも「社長ならどう考えますか？」と対話できるWebアプリとして納品します。
+    </p>
+
+    <div class="demo-window">
+      <div class="demo-header">
+        <div class="demo-avatar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B7355" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div>
+          <div class="demo-name">田中 誠一郎</div>
+          <div class="demo-role">田中製作所 代表取締役社長</div>
+        </div>
+      </div>
+      <div class="demo-chat">
+        <div class="demo-bubble">
+          やあ、来てくれたね。仕事のこと、会社のこと、何でもいいから気になっていること話してみてよ。
+        </div>
+        <div class="demo-bubble user">
+          社長、今うちは製造一本ですが、保守サービスにも広げるべきか、技術を磨くべきか。社長はどう考えていましたか？
+        </div>
+        <div class="demo-bubble">
+          それはね、私も何度も考えてきたことなんだよ。私の答えは「まず技術を磨き切る、その先に自然と広がる」だった。うちの原点は、どこにも負けない精度のものづくりだからね。
+          <div class="question">あなた自身は、今のお客さんを見ていて、何が一番求められていると感じる？</div>
+        </div>
+      </div>
+      <div class="demo-input">
+        <div class="demo-input-field">社長に聞いてみる…</div>
+        <div class="demo-send">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Flow -->
+<section class="flow" id="flow">
+  <div class="section-inner">
+    <p class="section-label">PROCESS</p>
+    <h2 class="section-title serif">ご利用の流れ</h2>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num serif">01</div>
+        <div class="flow-content">
+          <h3>初回相談（無料）</h3>
+          <p>サービスのデモをお見せしながら、社長の課題感をお聞きします。このサービスが合うかどうか、お互いに判断する場です。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num serif">02</div>
+        <div class="flow-content">
+          <h3>ディープヒアリング</h3>
+          <p>国家資格キャリアコンサルタントが、12の問いを軸に社長と2〜3時間の対話を行います。経営の軸、原体験、判断基準を徹底的に引き出します。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num serif">03</div>
+        <div class="flow-content">
+          <h3>AI構築・調整</h3>
+          <p>ヒアリング内容をもとに社長AIを構築。社長ご本人に触っていただき、2〜3回のフィードバックでチューニングします。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num serif">04</div>
+        <div class="flow-content">
+          <h3>納品・お披露目</h3>
+          <p>社長と後継者を交えたお披露目セッションを実施。後継者が目の前で社長AIに質問し、社長が「うん、そう言うね」と太鼓判を押す場をつくります。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num serif">05</div>
+        <div class="flow-content">
+          <h3>アフターフォロー</h3>
+          <p>納品後3ヶ月間は月1回のフォローアップ。年1回のアップデートヒアリングもオプションでご用意しています。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Deliverables -->
+<section class="deliverables" id="deliverables">
+  <div class="section-inner">
+    <p class="section-label">DELIVERABLES</p>
+    <h2 class="section-title serif">納品物</h2>
+
+    <div class="deliverable-list">
+      <div class="deliverable-item">
+        <div class="deliverable-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B7355" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div>
+          <h3>社長AI（Webアプリ）</h3>
+          <p>御社専用のURLを発行。ブラウザからアクセスするだけで、後継者や社員が社長の分身AIと対話できます。2年間の利用権込み。</p>
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B7355" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+        </div>
+        <div>
+          <h3>経営フィロソフィーシート</h3>
+          <p>12問のヒアリングから抽出した社長の経営哲学を、一枚のPDFに凝縮。社内掲示や理念浸透の資料としてもご活用いただけます。</p>
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B7355" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div>
+          <h3>対話ログ（全文記録）</h3>
+          <p>ヒアリングの全対話を記録した原資料。社史の編纂や、将来のAIアップデートの際に活用できます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Price -->
+<section class="price" id="price">
+  <div class="section-inner">
+    <p class="section-label">PRICING</p>
+    <h2 class="section-title serif">料金</h2>
+
+    <div class="price-box">
+      <div class="price-amount serif">30〜50万円 <span>（税別）</span></div>
+      <p class="price-note">パッケージ一括 / 2年間利用権込み</p>
+      <ul class="price-includes">
+        <li>ディープヒアリング（2〜3時間）</li>
+        <li>社長AI構築・チューニング（2〜3回の調整込み）</li>
+        <li>Webアプリ 2年間ホスティング・API費用込み</li>
+        <li>経営フィロソフィーシート（PDF）</li>
+        <li>対話ログ（全文記録）</li>
+        <li>納品後3ヶ月間のフォローアップ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="section-inner">
+    <h2 class="section-title serif">
+      社長の言葉を、<br>残しませんか。
+    </h2>
+    <p class="cta-sub">
+      まずは無料相談で、デモをお見せします。<br>
+      お気軽にお問い合わせください。
+    </p>
+    <a href="#" class="cta-button">無料相談に申し込む</a>
+  </div>
+</section>
+
+<footer>
+  <p>いしくろひであき事務所 &nbsp;|&nbsp; IT導入支援 × キャリアコンサルティング</p>
+</footer>
+
+</body>
+</html>
